@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}เข้าสู่ระบบ - {{ super() }}{% endblock %}
+
+{% block content %}
+<style>
+.centered-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+
+<div class="centered-container">
+    <div class="col-11 col-sm-8 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-duration="800">
+        <div class="card shadow-custom rounded-4">
+            <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                <h4 class="mb-0 text-center"><i class="fas fa-sign-in-alt me-2"></i>เข้าสู่ระบบ</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('auth.login') }}">
+                    {{ form.csrf_token }}
+                    
+                    <div class="mb-3">
+                        {{ form.username.label(class="form-label") }}
+                        {{ form.username(class="form-control rounded-3", placeholder="กรอกชื่อผู้ใช้") }}
+                        {% if form.username.errors %}
+                        <div class="text-danger mt-1">
+                            {% for error in form.username.errors %}
+                            <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.password.label(class="form-label") }}
+                        {{ form.password(class="form-control rounded-3", placeholder="กรอกรหัสผ่าน") }}
+                        {% if form.password.errors %}
+                        <div class="text-danger mt-1">
+                            {% for error in form.password.errors %}
+                            <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4 form-check">
+                        {{ form.remember_me(class="form-check-input") }}
+                        {{ form.remember_me.label(class="form-check-label") }}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-primary btn-lg rounded-3") }}
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer py-3 text-center rounded-bottom-4">
+                <p class="mb-0">ยังไม่มีบัญชี? <a href="{{ url_for('auth.register') }}" class="text-primary fw-medium">ลงทะเบียน</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

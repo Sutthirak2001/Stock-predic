@@ -1,0 +1,402 @@
+{% extends "base.html" %}
+
+{% block title %}{% if action == 'add' %}เพิ่มข้อมูลหุ้น{% else %}แก้ไขข้อมูลหุ้น{% endif %} - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-right" data-aos-duration="800">
+        <h1 class="h3 fw-bold text-primary">
+            {% if action == 'add' %}
+            <i class="fas fa-plus-circle me-2"></i>เพิ่มข้อมูลหุ้น
+            {% else %}
+            <i class="fas fa-edit me-2"></i>แก้ไขข้อมูลหุ้น
+            {% endif %}
+        </h1>
+        <div>
+            <a href="{{ url_for('admin.stocks') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i>กลับ
+            </a>
+        </div>
+    </div>
+    
+    <!-- เพิ่มส่วนนี้หลังจาก div.content-header และก่อนฟอร์มหลัก (ถ้าเป็นการเพิ่มข้อมูล) -->
+    {% if action == 'add' %}
+    <div class="row mb-4">
+        <div class="col-md-10 mx-auto" data-aos="fade-up" data-aos-duration="800">
+            <div class="card shadow-custom rounded-4">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h5 class="mb-0"><i class="fas fa-sync-alt me-2"></i>ดึงข้อมูลล่าสุด</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">เลือกธนาคารเพื่อดึงข้อมูลล่าสุดมาใช้เป็นค่าเริ่มต้น</p>
+                    <div class="btn-group" role="group">
+                        {% for b in form.bank_code.choices %}
+                        <a href="{{ url_for('admin.add_stock', bank=b[0]) }}" class="btn {% if form.bank_code.data == b[0] %}btn-primary{% else %}btn-outline-primary{% endif %} rounded-3 me-2">
+                            {{ b[0] }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted"><i class="fas fa-info-circle me-1"></i>หมายเหตุ: คุณต้องกรอกวันที่และราคาปิดใหม่ทุกครั้ง</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="row">
+        <div class="col-md-10 mx-auto" data-aos="fade-up" data-aos-duration="800">
+            <div class="card shadow-custom rounded-4">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h5 class="mb-0">
+                        {% if action == 'add' %}
+                        <i class="fas fa-plus-circle me-2"></i>เพิ่มข้อมูลหุ้น
+                        {% else %}
+                        <i class="fas fa-edit me-2"></i>แก้ไขข้อมูลหุ้น
+                        {% endif %}
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        {{ form.csrf_token }}
+                        
+                        <!-- ส่วนข้อมูลหลัก: ธนาคารและวันที่ -->
+                        <div class="row mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                            <h5 class="mb-3 text-primary"><i class="fas fa-info-circle me-2"></i>ข้อมูลหลัก</h5>
+                            <div class="col-md-6 mb-3">
+                                {{ form.bank_code.label(class="form-label") }}
+                                {{ form.bank_code(class="form-select rounded-3") }}
+                                <small class="text-muted">เลือกธนาคารที่ต้องการเพิ่มข้อมูล</small>
+                                {% if form.bank_code.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.bank_code.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.date.label(class="form-label") }}
+                                {{ form.date(class="form-control rounded-3", type="date") }}
+                                <small class="text-muted">กรุณาระบุวันที่ที่ต้องการเพิ่มข้อมูล</small>
+                                {% if form.date.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.date.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- ส่วนข้อมูลราคา -->
+                        <div class="row mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+                            <h5 class="mb-3 text-primary"><i class="fas fa-chart-line me-2"></i>ข้อมูลราคา</h5>
+                            <div class="col-md-6 mb-3">
+                                {{ form.close_price.label(class="form-label") }}
+                                {{ form.close_price(class="form-control rounded-3") }}
+                                <small class="text-muted">กรุณาระบุราคาปิดของวันที่เลือก</small>
+                                {% if form.close_price.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.close_price.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.open_price.label(class="form-label") }}
+                                {{ form.open_price(class="form-control rounded-3") }}
+                                {% if form.open_price.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.open_price.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.high_price.label(class="form-label") }}
+                                {{ form.high_price(class="form-control rounded-3") }}
+                                {% if form.high_price.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.high_price.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.low_price.label(class="form-label") }}
+                                {{ form.low_price(class="form-control rounded-3") }}
+                                {% if form.low_price.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.low_price.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.volume.label(class="form-label") }}
+                                {{ form.volume(class="form-control rounded-3") }}
+                                {% if form.volume.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.volume.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.percent_change.label(class="form-label") }}
+                                {{ form.percent_change(class="form-control rounded-3") }}
+                                <small class="text-muted">คำนวณอัตโนมัติจากราคาเปิด-ปิด</small>
+                                {% if form.percent_change.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.percent_change.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- ข้อมูลเศรษฐกิจ -->
+                        <div class="row mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+                            <h5 class="mb-3 text-primary"><i class="fas fa-coins me-2"></i>ข้อมูลเศรษฐกิจ</h5>
+                            <div class="col-md-6 mb-3">
+                                {{ form.gdp.label(class="form-label") }}
+                                {{ form.gdp(class="form-control rounded-3") }}
+                                {% if form.gdp.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.gdp.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.interest_rate.label(class="form-label") }}
+                                {{ form.interest_rate(class="form-control rounded-3") }}
+                                {% if form.interest_rate.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.interest_rate.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- ข้อมูลบัญชี -->
+                        <div class="row mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+                            <h5 class="mb-3 text-primary"><i class="fas fa-file-invoice-dollar me-2"></i>ข้อมูลบัญชี</h5>
+                            <div class="col-md-4 mb-3">
+                                {{ form.total_assets.label(class="form-label") }}
+                                {{ form.total_assets(class="form-control rounded-3") }}
+                                {% if form.total_assets.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.total_assets.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.total_equity.label(class="form-label") }}
+                                {{ form.total_equity(class="form-control rounded-3") }}
+                                {% if form.total_equity.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.total_equity.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.total_liabilities.label(class="form-label") }}
+                                {{ form.total_liabilities(class="form-control rounded-3") }}
+                                {% if form.total_liabilities.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.total_liabilities.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.net_profit.label(class="form-label") }}
+                                {{ form.net_profit(class="form-control rounded-3") }}
+                                {% if form.net_profit.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.net_profit.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.eps.label(class="form-label") }}
+                                {{ form.eps(class="form-control rounded-3") }}
+                                {% if form.eps.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.eps.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.quarter.label(class="form-label") }}
+                                {{ form.quarter(class="form-control rounded-3") }}
+                                {% if form.quarter.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.quarter.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.pe_ratio.label(class="form-label") }}
+                                {{ form.pe_ratio(class="form-control rounded-3") }}
+                                {% if form.pe_ratio.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.pe_ratio.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.pb_ratio.label(class="form-label") }}
+                                {{ form.pb_ratio(class="form-control rounded-3") }}
+                                {% if form.pb_ratio.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.pb_ratio.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.market_cap.label(class="form-label") }}
+                                {{ form.market_cap(class="form-control rounded-3") }}
+                                {% if form.market_cap.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.market_cap.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.book_value_per_share.label(class="form-label") }}
+                                {{ form.book_value_per_share(class="form-control rounded-3") }}
+                                {% if form.book_value_per_share.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.book_value_per_share.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.roe_percentage.label(class="form-label") }}
+                                {{ form.roe_percentage(class="form-control rounded-3") }}
+                                {% if form.roe_percentage.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.roe_percentage.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.roa_percentage.label(class="form-label") }}
+                                {{ form.roa_percentage(class="form-control rounded-3") }}
+                                {% if form.roa_percentage.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.roa_percentage.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.de_percentage.label(class="form-label") }}
+                                {{ form.de_percentage(class="form-control rounded-3") }}
+                                {% if form.de_percentage.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.de_percentage.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                            <a href="{{ url_for('admin.stocks') }}" class="btn btn-outline-secondary">ยกเลิก</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ฟังก์ชันคำนวณเปอร์เซ็นต์การเปลี่ยนแปลง
+    function calculatePercentChange() {
+        const openPrice = document.getElementById('open_price');
+        const closePrice = document.getElementById('close_price');
+        const percentChange = document.getElementById('percent_change');
+        
+        if (openPrice && closePrice && percentChange && openPrice.value && closePrice.value) {
+            const open = parseFloat(openPrice.value);
+            const close = parseFloat(closePrice.value);
+            
+            if (open > 0) {
+                const change = ((close - open) / open) * 100;
+                percentChange.value = change.toFixed(2);
+            }
+        }
+    }
+    
+    // เพิ่ม event listener สำหรับการเปลี่ยนแปลงข้อมูล
+    const openPrice = document.getElementById('open_price');
+    const closePrice = document.getElementById('close_price');
+    
+    if (openPrice && closePrice) {
+        openPrice.addEventListener('change', calculatePercentChange);
+        closePrice.addEventListener('change', calculatePercentChange);
+    }
+});
+</script>
+{% endblock %}

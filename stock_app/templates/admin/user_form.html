@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}{% if action == 'add' %}เพิ่มผู้ใช้{% else %}แก้ไขผู้ใช้{% endif %} - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-right" data-aos-duration="800">
+        <h1 class="h3 fw-bold text-primary">
+            {% if action == 'add' %}
+            <i class="fas fa-user-plus me-2"></i>เพิ่มผู้ใช้
+            {% else %}
+            <i class="fas fa-user-edit me-2"></i>แก้ไขผู้ใช้
+            {% endif %}
+        </h1>
+        <div>
+            <a href="{{ url_for('admin.users') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i>กลับ
+            </a>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-8 mx-auto" data-aos="fade-up" data-aos-duration="800">
+            <div class="card shadow-custom rounded-4">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h5 class="mb-0">
+                        {% if action == 'add' %}
+                        <i class="fas fa-user-plus me-2"></i>เพิ่มผู้ใช้
+                        {% else %}
+                        <i class="fas fa-user-edit me-2"></i>แก้ไขผู้ใช้
+                        {% endif %}
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        {{ form.csrf_token }}
+                        
+                        <div class="mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                            <div class="form-icon-wrapper">
+                                {{ form.username.label(class="form-label") }}
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fas fa-user"></i></span>
+                                    {{ form.username(class="form-control rounded-end") }}
+                                </div>
+                                {% if form.username.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.username.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+                            <div class="form-icon-wrapper">
+                                {{ form.email.label(class="form-label") }}
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fas fa-envelope"></i></span>
+                                    {{ form.email(class="form-control rounded-end") }}
+                                </div>
+                                {% if form.email.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.email.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+                            <div class="form-icon-wrapper">
+                                {{ form.password.label(class="form-label") }}
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fas fa-lock"></i></span>
+                                    {{ form.password(class="form-control rounded-end") }}
+                                </div>
+                                {% if form.password.description %}
+                                <small class="form-text text-muted mt-1">
+                                    <i class="fas fa-info-circle me-1"></i>{{ form.password.description }}
+                                </small>
+                                {% endif %}
+                                {% if form.password.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.password.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+                            <div class="form-icon-wrapper">
+                                {{ form.role.label(class="form-label") }}
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fas fa-user-tag"></i></span>
+                                    {{ form.role(class="form-select rounded-end") }}
+                                </div>
+                                {% if form.role.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.role.errors %}
+                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                            <a href="{{ url_for('admin.users') }}" class="btn btn-outline-secondary">ยกเลิก</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

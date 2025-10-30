@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}จัดการข้อมูลหุ้น {{ bank }} - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+    <!-- ส่วนหัวของหน้า -->
+    <div class="content-header" data-aos="fade-right" data-aos-duration="800">
+        <h1 class="h3 fw-bold text-primary"><i class="fas fa-database me-2"></i>จัดการข้อมูลหุ้น {{ bank }}</h1>
+        <div class="header-buttons">
+            <a href="{{ url_for('admin.add_stock') }}" class="btn btn-primary">
+                <i class="fas fa-plus-circle me-1"></i>เพิ่มข้อมูลหุ้น
+            </a>
+            <a href="{{ url_for('admin.run_prediction', bank=bank) }}" class="btn btn-success">
+                <i class="fas fa-chart-line me-1"></i>พยากรณ์ราคา
+            </a>
+        </div>
+    </div>
+    
+    <!-- ส่วนเลือกธนาคาร -->
+    <div class="row mb-4">
+        <div class="col-md-12" data-aos="fade-up" data-aos-duration="800">
+            <div class="card shadow-custom rounded-4">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h5 class="mb-0"><i class="fas fa-university me-2"></i>เลือกธนาคาร</h5>
+                </div>
+                <div class="card-body">
+                    <div class="btn-group" role="group">
+                        {% for b in banks %}
+                        <a href="{{ url_for('admin.stocks', bank=b) }}" class="btn {% if bank == b %}btn-primary{% else %}btn-outline-primary{% endif %} rounded-3 me-2">
+                            {{ b }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ส่วนนำเข้าข้อมูล -->
+    <div class="row mb-4">
+        <div class="col-md-12" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="card shadow-custom rounded-4">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h5 class="mb-0"><i class="fas fa-file-import me-2"></i>นำเข้าข้อมูล</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">นำเข้าข้อมูลจากไฟล์ Excel เพื่ออัปเดตข้อมูลหุ้นจำนวนมากพร้อมกัน</p>
+                    <form action="{{ url_for('admin.import_excel') }}" method="POST" enctype="multipart/form-data">
+                        <div class="input-group mb-3">
+                            <input type="file" class="form-control rounded-start-3" id="importFile" name="file" accept=".xlsx, .xls">
+                            <button class="btn btn-primary rounded-end-3" type="submit">
+                                <i class="fas fa-upload me-1"></i>นำเข้า
+                            </button>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="overwriteData" name="overwrite">
+                            <label class="form-check-label" for="overwriteData">เขียนทับข้อมูลที่มีอยู่แล้ว</label>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ส่วนแสดงข้อมูลหุ้น -->
+    <div class="row">
+        <div class="col-md-12" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <div class="card shadow-custom rounded-4">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-table me-2"></i>ข้อมูลหุ้น {{ bank }}</h5>
+                        <span class="badge bg-light text-dark">
+                            <i class="fas fa-database me-1"></i>{{ stocks.total if stocks.total else 0 }} รายการ
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>วันที่</th>
+                                    <th>ราคาปิด</th>
+                                    <th>ราคาเปิด</th>
+                                    <th>สูงสุด</th>
+                                    <th>ต่ำสุด</th>
+                                    <th>ปริมาณการซื้อขาย</th>
+                                    <th>% เปลี่ยนแปลง</th>
+                                    <th>การจัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for stock in stocks.items %}
+                                <tr>
+                                    <td>{{ stock.id }}</td>
+                                    <td>{{ stock.date.strftime('%d/%m/%Y') }}</td>
+                                    <td class="fw-bold">{{ '%.2f'|format(stock.close_price) }}</td>
+                                    <td>{{ '%.2f'|format(stock.open_price) }}</td>
+                                    <td>{{ '%.2f'|format(stock.high_price) }}</td>
+                                    <td>{{ '%.2f'|format(stock.low_price) }}</td>
+                                    <td>{{ '{:,}'.format(stock.volume) }}</td>
+                                    <td>
+                                        {% if stock.percent_change %}
+                                        <span class="badge {% if stock.percent_change > 0 %}bg-success{% elif stock.percent_change < 0 %}bg-danger{% else %}bg-secondary{% endif %}">
+                                            {% if stock.percent_change > 0 %}+{% endif %}{{ '%.2f'|format(stock.percent_change) }}%
+                                            {% if stock.percent_change > 0 %}<i class="fas fa-caret-up ms-1"></i>{% elif stock.percent_change < 0 %}<i class="fas fa-caret-down ms-1"></i>{% endif %}
+                                        </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a href="{{ url_for('admin.edit_stock', id=stock.id) }}" class="btn btn-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <!-- แก้ไขส่วนปุ่มลบให้มี data-delete-url -->
+                                            <button type="button" class="btn btn-danger btn-delete-stock" 
+                                                    data-id="{{ stock.id }}" 
+                                                    data-code="{{ stock.bank_code }}" 
+                                                    data-date="{{ stock.date.strftime('%d/%m/%Y') }}"
+                                                    data-delete-url="{{ url_for('admin.delete_stock', id=stock.id) }}">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    {% if not stocks.items %}
+                    <div class="alert alert-info rounded-3 mt-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-info-circle fa-2x me-3"></i>
+                            <div>
+                                <h5 class="mb-1">ยังไม่มีข้อมูล</h5>
+                                <p class="mb-0">ยังไม่มีข้อมูลหุ้น {{ bank }} ในระบบ กรุณาเพิ่มข้อมูลหรือนำเข้าข้อมูลจากไฟล์ Excel</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Pagination -->
+                    {% if stocks.pages > 1 %}
+                    <nav aria-label="Page navigation" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            {% if stocks.has_prev %}
+                            <li class="page-item">
+                                <a class="page-link rounded-3" href="{{ url_for('admin.stocks', bank=bank, page=stocks.prev_num) }}">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link rounded-3" href="#">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                            {% endif %}
+                            
+                            {% for page_num in stocks.iter_pages(left_edge=2, left_current=2, right_current=3, right_edge=2) %}
+                            {% if page_num %}
+                            <li class="page-item {% if page_num == stocks.page %}active{% endif %}">
+                                <a class="page-link rounded-3" href="{{ url_for('admin.stocks', bank=bank, page=page_num) }}">{{ page_num }}</a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link rounded-3" href="#">...</a>
+                            </li>
+                            {% endif %}
+                            {% endfor %}
+                            
+                            {% if stocks.has_next %}
+                            <li class="page-item">
+                                <a class="page-link rounded-3" href="{{ url_for('admin.stocks', bank=bank, page=stocks.next_num) }}">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link rounded-3" href="#">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ปรับปรุงการทำงานของปุ่มลบ
+    const deleteButtons = document.querySelectorAll('.btn-delete-stock');
+    
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const stockId = this.getAttribute('data-id');
+            const stockCode = this.getAttribute('data-code');
+            const stockDate = this.getAttribute('data-date');
+            const deleteUrl = this.getAttribute('data-delete-url'); // ใช้ URL จากแอตทริบิวต์
+            
+            // ใช้ SweetAlert2 แทน Bootstrap Modal
+            Swal.fire({
+                title: 'ยืนยันการลบข้อมูลหุ้น',
+                html: `คุณต้องการลบข้อมูลหุ้น <b>${stockCode}</b> วันที่ <b>${stockDate}</b> ใช่หรือไม่?<br><small class="text-muted">การดำเนินการนี้ไม่สามารถย้อนกลับได้</small>`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'ลบข้อมูล',
+                cancelButtonText: 'ยกเลิก',
+                reverseButtons: true,
+                focusCancel: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // แสดงการโหลดระหว่างส่งคำขอไปยังเซิร์ฟเวอร์
+                    Swal.fire({
+                        title: 'กำลังลบข้อมูล...',
+                        html: 'กรุณารอสักครู่',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    
+                    // สร้าง form สำหรับส่งคำขอลบข้อมูล
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = deleteUrl; // ใช้ URL จากแอตทริบิวต์
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

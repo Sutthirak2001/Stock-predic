@@ -1,0 +1,20 @@
+{
+    "bank": "BBL",
+    "forecast_day": 2,
+    "target_column": "closePrice_+2",
+    "best_params": {
+        "max_depth": 20,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 100
+    },
+    "metrics": {
+        "test_set": {
+            "r2": 0.9861851584226787,
+            "rmse": 2.395170190387687,
+            "mae": 1.6840013966480445,
+            "mape": 1.3107684989944743
+        }
+    },
+    "runtime_seconds": 1319.3823080062866
+}

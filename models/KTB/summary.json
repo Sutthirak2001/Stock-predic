@@ -1,0 +1,142 @@
+[
+    {
+        "bank": "KTB",
+        "forecast_day": 1,
+        "target_column": "closePrice_+1",
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9983144855505347,
+                "rmse": 0.1440781519524839,
+                "mae": 0.08706823111655354,
+                "mape": 0.6115714434751641
+            }
+        },
+        "runtime_seconds": 1123.877864599228
+    },
+    {
+        "bank": "KTB",
+        "forecast_day": 2,
+        "target_column": "closePrice_+2",
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 1,
+            "min_samples_split": 5,
+            "n_estimators": 100
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9937725332345235,
+                "rmse": 0.26243157826874025,
+                "mae": 0.1859823071748402,
+                "mape": 1.281180892299303
+            }
+        },
+        "runtime_seconds": 1115.1522521972656
+    },
+    {
+        "bank": "KTB",
+        "forecast_day": 3,
+        "target_column": "closePrice_+3",
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9901817139758147,
+                "rmse": 0.3453456885325393,
+                "mae": 0.2331634744645437,
+                "mape": 1.6741021311231465
+            }
+        },
+        "runtime_seconds": 1153.3802483081818
+    },
+    {
+        "bank": "KTB",
+        "forecast_day": 4,
+        "target_column": "closePrice_+4",
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 2,
+            "min_samples_split": 5,
+            "n_estimators": 100
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.989964994587546,
+                "rmse": 0.34808444240636244,
+                "mae": 0.2489278137796457,
+                "mape": 1.7642535215998647
+            }
+        },
+        "runtime_seconds": 1122.776252746582
+    },
+    {
+        "bank": "KTB",
+        "forecast_day": 5,
+        "target_column": "closePrice_+5",
+        "best_params": {
+            "max_depth": 20,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9863434906485599,
+                "rmse": 0.4045187409222596,
+                "mae": 0.28314513888888876,
+                "mape": 2.008495189810693
+            }
+        },
+        "runtime_seconds": 1156.984162569046
+    },
+    {
+        "bank": "KTB",
+        "forecast_day": 6,
+        "target_column": "closePrice_+6",
+        "best_params": {
+            "max_depth": null,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9875457346358743,
+                "rmse": 0.3909271486994443,
+                "mae": 0.27903402777777697,
+                "mape": 1.9129512364392476
+            }
+        },
+        "runtime_seconds": 1141.9977943897247
+    },
+    {
+        "bank": "KTB",
+        "forecast_day": 7,
+        "target_column": "closePrice_+7",
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 100
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9882855631592448,
+                "rmse": 0.3829501938986218,
+                "mae": 0.2912731153019479,
+                "mape": 2.0174463601163652
+            }
+        },
+        "runtime_seconds": 1099.9609756469727
+    }
+]

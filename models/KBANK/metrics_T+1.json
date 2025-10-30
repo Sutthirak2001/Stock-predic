@@ -1,0 +1,20 @@
+{
+    "bank": "KBANK",
+    "forecast_day": 1,
+    "target_column": "closePrice_+1",
+    "best_params": {
+        "max_depth": 20,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5,
+        "n_estimators": 200
+    },
+    "metrics": {
+        "test_set": {
+            "r2": 0.9956956819101175,
+            "rmse": 1.3214733147064421,
+            "mae": 0.8484878160130769,
+            "mape": 0.6842086999410898
+        }
+    },
+    "runtime_seconds": 1855.8497099876404
+}

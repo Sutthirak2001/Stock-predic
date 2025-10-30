@@ -1,0 +1,142 @@
+[
+    {
+        "bank": "BBL",
+        "forecast_day": 1,
+        "target_column": "closePrice_+1",
+        "best_params": {
+            "max_depth": 20,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9960529331142322,
+                "rmse": 1.2541374409139485,
+                "mae": 0.7989578134950895,
+                "mape": 0.6331381936774454
+            }
+        },
+        "runtime_seconds": 1284.2382190227509
+    },
+    {
+        "bank": "BBL",
+        "forecast_day": 2,
+        "target_column": "closePrice_+2",
+        "best_params": {
+            "max_depth": 20,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 100
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9861851584226787,
+                "rmse": 2.395170190387687,
+                "mae": 1.6840013966480445,
+                "mape": 1.3107684989944743
+            }
+        },
+        "runtime_seconds": 1319.3823080062866
+    },
+    {
+        "bank": "BBL",
+        "forecast_day": 3,
+        "target_column": "closePrice_+3",
+        "best_params": {
+            "max_depth": 20,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9736165864245557,
+                "rmse": 3.16869075347079,
+                "mae": 2.3419343575418994,
+                "mape": 1.8358365840997666
+            }
+        },
+        "runtime_seconds": 1486.0053803920746
+    },
+    {
+        "bank": "BBL",
+        "forecast_day": 4,
+        "target_column": "closePrice_+4",
+        "best_params": {
+            "max_depth": 20,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9739532400472669,
+                "rmse": 3.1157516246263692,
+                "mae": 2.320258402270448,
+                "mape": 1.791402429492794
+            }
+        },
+        "runtime_seconds": 1341.3837351799011
+    },
+    {
+        "bank": "BBL",
+        "forecast_day": 5,
+        "target_column": "closePrice_+5",
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.968283990154128,
+                "rmse": 3.548358392756623,
+                "mae": 2.6693013920203743,
+                "mape": 2.0459526076104133
+            }
+        },
+        "runtime_seconds": 1301.0745599269867
+    },
+    {
+        "bank": "BBL",
+        "forecast_day": 6,
+        "target_column": "closePrice_+6",
+        "best_params": {
+            "max_depth": null,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.960782417459262,
+                "rmse": 3.9593882606935122,
+                "mae": 2.964088687150838,
+                "mape": 2.2711270087439006
+            }
+        },
+        "runtime_seconds": 1325.213708639145
+    },
+    {
+        "bank": "BBL",
+        "forecast_day": 7,
+        "target_column": "closePrice_+7",
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 100
+        },
+        "metrics": {
+            "test_set": {
+                "r2": 0.9638330734269546,
+                "rmse": 3.8096105215904603,
+                "mae": 2.923252460322915,
+                "mape": 2.264772510255983
+            }
+        },
+        "runtime_seconds": 1247.2553629875183
+    }
+]

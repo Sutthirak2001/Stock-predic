@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}หน้าควบคุมสำหรับผู้ดูแลระบบ - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-right" data-aos-duration="800">
+        <h1 class="h3 fw-bold text-primary"><i class="fas fa-cog me-2"></i>หน้าควบคุมสำหรับผู้ดูแลระบบ</h1>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="card shadow-custom rounded-4 h-100">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h5 class="mb-0"><i class="fas fa-users me-2"></i>จัดการผู้ใช้</h5>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-center mb-4">
+                        <div class="icon-circle bg-primary-light p-4 rounded-circle">
+                            <i class="fas fa-users fa-3x text-primary"></i>
+                        </div>
+                    </div>
+                    <p class="card-text text-center">
+                        จัดการผู้ใช้งานระบบ เพิ่ม/แก้ไข/ลบผู้ใช้ และกำหนดสิทธิ์การใช้งาน
+                    </p>
+                    <div class="mt-auto">
+                        <a href="{{ url_for('admin.users') }}" class="btn btn-primary w-100">
+                            <i class="fas fa-users me-1"></i>จัดการผู้ใช้
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="card shadow-custom rounded-4 h-100">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h5 class="mb-0"><i class="fas fa-database me-2"></i>จัดการข้อมูลหุ้น</h5>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-center mb-4">
+                        <div class="icon-circle bg-primary-light p-4 rounded-circle">
+                            <i class="fas fa-database fa-3x text-primary"></i>
+                        </div>
+                    </div>
+                    <p class="card-text text-center">
+                        จัดการข้อมูลราคาหุ้นและตัวแปรที่เกี่ยวข้อง เพิ่ม/แก้ไข/ลบข้อมูลหุ้น
+                    </p>
+                    <div class="mt-auto">
+                        <a href="{{ url_for('admin.stocks') }}" class="btn btn-primary w-100">
+                            <i class="fas fa-database me-1"></i>จัดการข้อมูลหุ้น
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <div class="card shadow-custom rounded-4">
+                <div class="card-header bg-gradient-info text-white rounded-top-4">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>คำแนะนำการใช้งาน</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <h5 class="text-primary"><i class="fas fa-tasks me-2"></i>ขั้นตอนการตั้งค่าระบบ</h5>
+                                <div class="ps-4 mt-3">
+                                    <div class="d-flex mb-3">
+                                        <div class="step-circle bg-primary text-white">1</div>
+                                        <div class="ms-3">
+                                            <h6 class="mb-1">เพิ่มข้อมูลผู้ใช้</h6>
+                                            <p class="text-muted small mb-0">เพิ่มข้อมูลผู้ใช้และกำหนดสิทธิ์การใช้งาน</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex mb-3">
+                                        <div class="step-circle bg-primary text-white">2</div>
+                                        <div class="ms-3">
+                                            <h6 class="mb-1">เพิ่มข้อมูลราคาหุ้น</h6>
+                                            <p class="text-muted small mb-0">เพิ่มข้อมูลราคาหุ้นย้อนหลังอย่างน้อย 11 วันต่อธนาคาร</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex mb-3">
+                                        <div class="step-circle bg-primary text-white">3</div>
+                                        <div class="ms-3">
+                                            <h6 class="mb-1">ทำการพยากรณ์</h6>
+                                            <p class="text-muted small mb-0">ระบบจะใช้ข้อมูลย้อนหลังในการพยากรณ์ราคาหุ้น 7 วันล่วงหน้า</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex">
+                                        <div class="step-circle bg-primary text-white">4</div>
+                                        <div class="ms-3">
+                                            <h6 class="mb-1">อัปเดตข้อมูล</h6>
+                                            <p class="text-muted small mb-0">อัปเดตข้อมูลราคาหุ้นทุกวันเพื่อให้ผลการพยากรณ์มีความแม่นยำ</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-primary bg-primary-light border-0 rounded-4">
+                                <h5 class="text-primary"><i class="fas fa-lightbulb me-2"></i>คำแนะนำเพิ่มเติม</h5>
+                                <ul class="mb-0 ps-4">
+                                    <li class="mb-2">นำเข้าข้อมูลจากไฟล์ Excel เพื่อประหยัดเวลาในการเพิ่มข้อมูลจำนวนมาก</li>
+                                    <li class="mb-2">ตรวจสอบความถูกต้องของข้อมูลก่อนทำการพยากรณ์</li>
+                                    <li class="mb-2">ปรับปรุงข้อมูลทางเศรษฐกิจเพื่อให้ผลการพยากรณ์มีความแม่นยำมากขึ้น</li>
+                                    <li>ดูความคลาดเคลื่อนของการพยากรณ์ในครั้งก่อนๆ เพื่อปรับปรุงโมเดล</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="row mt-4">
+        <div class="col-md-12" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <div class="card shadow-custom rounded-4">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>สถิติระบบ</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="p-3 bg-primary-light rounded-4 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    <i class="fas fa-university fa-2x text-primary me-2"></i>
+                                    <h2 class="mb-0 text-primary">3</h2>
+                                </div>
+                                <h6 class="mb-0 text-primary-dark">ธนาคารที่ติดตาม</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="p-3 bg-success-light rounded-4 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    <i class="fas fa-chart-line fa-2x text-success me-2"></i>
+                                    <h2 class="mb-0 text-success">7</h2>
+                                </div>
+                                <h6 class="mb-0 text-success-dark">วันพยากรณ์ล่วงหน้า</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="p-3 bg-warning-light rounded-4 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    <i class="fas fa-database fa-2x text-warning me-2"></i>
+                                    <h2 class="mb-0 text-warning">30</h2>
+                                </div>
+                                <h6 class="mb-0 text-warning-dark">ข้อมูลย้อนหลัง (วัน)</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="p-3 bg-info-light rounded-4 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    <i class="fas fa-user-check fa-2x text-info me-2"></i>
+                                    <h2 class="mb-0 text-info">92%</h2>
+                                </div>
+                                <h6 class="mb-0 text-info-dark">ความแม่นยำโดยเฉลี่ย</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<style>
+.bg-primary-light {
+    background-color: rgba(13, 110, 253, 0.1);
+}
+.bg-success-light {
+    background-color: rgba(25, 135, 84, 0.1);
+}
+.bg-warning-light {
+    background-color: rgba(255, 193, 7, 0.1);
+}
+.bg-info-light {
+    background-color: rgba(13, 202, 240, 0.1);
+}
+.text-primary-dark {
+    color: #0a58ca;
+}
+.text-success-dark {
+    color: #146c43;
+}
+.text-warning-dark {
+    color: #b78603;
+}
+.text-info-dark {
+    color: #087990;
+}
+.icon-circle {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+</style>
+{% endblock %}

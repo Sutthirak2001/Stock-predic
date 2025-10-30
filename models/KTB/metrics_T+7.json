@@ -1,0 +1,20 @@
+{
+    "bank": "KTB",
+    "forecast_day": 7,
+    "target_column": "closePrice_+7",
+    "best_params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 100
+    },
+    "metrics": {
+        "test_set": {
+            "r2": 0.9882855631592448,
+            "rmse": 0.3829501938986218,
+            "mae": 0.2912731153019479,
+            "mape": 2.0174463601163652
+        }
+    },
+    "runtime_seconds": 1099.9609756469727
+}
